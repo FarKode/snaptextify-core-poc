@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "SnapTextify Core - Offline OCR Proof of Concept",
+  "version": "1.0.0",
+  "description": "Proof of concept demonstrating 100% offline WebAssembly-based OCR in Chrome Manifest V3.",
+  "permissions": [
+    "offscreen"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "lib/*",
+        "tessdata/*"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      width: 320px;
+      margin: 0;
+      padding: 16px;
+      background-color: #121214;
+      color: #e4e4e7;
+    }
+    h2 {
+      margin-top: 0;
+      font-size: 18px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid #27272a;
+      padding-bottom: 8px;
+    }
+    .badge {
+      font-size: 10px;
+      background-color: #2563eb;
+      color: white;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .description {
+      font-size: 12px;
+      color: #a1a1aa;
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+    .dropzone {
+      border: 2px dashed #3f3f46;
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+      background-color: #18181b;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .dropzone:hover {
+      border-color: #2563eb;
+    }
+    .dropzone p {
+      margin: 0;
+      font-size: 13px;
+      color: #d4d4d8;
+    }
+    .dropzone span {
+      font-size: 11px;
+      color: #71717a;
+      display: block;
+      margin-top: 4px;
+    }
+    input[type="file"] {
+      display: none;
+    }
+    .preview-container {
+      margin-top: 12px;
+      display: none;
+    }
+    #image-preview {
+      max-width: 100%;
+      max-height: 120px;
+      border-radius: 6px;
+      display: block;
+      margin: 0 auto;
+      border: 1px solid #27272a;
+    }
+    button {
+      width: 100%;
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: background-color 0.2s;
+    }
+    button:hover {
+      background-color: #1d4ed8;
+    }
+    button:disabled {
+      background-color: #27272a;
+      color: #71717a;
+      cursor: not-allowed;
+    }
+    .status {
+      font-size: 12px;
+      margin-top: 8px;
+      text-align: center;
+      color: #3b82f6;
+      min-height: 18px;
+    }
+    .result-container {
+      margin-top: 12px;
+      display: none;
+    }
+    .result-header {
+      font-size: 12px;
+      font-weight: 600;
+      color: #a1a1aa;
+      margin-bottom: 4px;
+    }
+    textarea {
+      width: 100%;
+      height: 100px;
+      background-color: #09090b;
+      border: 1px solid #27272a;
+      border-radius: 6px;
+      color: #f4f4f5;
+      padding: 8px;
+      box-sizing: border-box;
+      font-family: monospace;
+      font-size: 12px;
+      resize: none;
+    }
+    footer {
+      font-size: 10px;
+      color: #71717a;
+      text-align: center;
+      margin-top: 16px;
+      border-top: 1px solid #27272a;
+      padding-top: 8px;
+    }
+    select {
+      width: 100%;
+      background-color: #18181b;
+      border: 1px solid #27272a;
+      color: #f4f4f5;
+      padding: 6px;
+      border-radius: 6px;
+      font-size: 12px;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h2>SnapTextify Core <span class="badge">Offline Proof</span></h2>
+  <div class="description">
+    This demo proves that text extraction is performed 100% offline using local WebAssembly. Disconnect your internet and verify!
+  </div>
+
+  <div class="dropzone" id="dropzone">
+    <p>Select or Drag Image</p>
+    <span>Supports PNG, JPG, WEBP</span>
+    <input type="file" id="file-input" accept="image/*">
+  </div>
+
+  <div class="preview-container" id="preview-container">
+    <img id="image-preview" src="">
+  </div>
+
+  <select id="lang-select">
+    <option value="eng">English (eng)</option>
+    <option value="ben">Bengali (ben)</option>
+  </select>
+
+  <button id="btn-process" disabled>Extract Text (Offline)</button>
+  <div class="status" id="status-text"></div>
+
+  <div class="result-container" id="result-container">
+    <div class="result-header">Extracted Text:</div>
+    <textarea id="result-text" readonly></textarea>
+  </div>
+
+  <footer>
+    © 2026 FarKode. All rights reserved.
+  </footer>
+  <script src="popup.js"></script>
+</body>
+</html>
